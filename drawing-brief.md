@@ -4,13 +4,13 @@
 
 ### D1 — Stave geometry detail (HIGH)
 **Purpose:** Builder can verify stave cut angles without SolidWorks.
-**Contents:** Stave face width (48.7 mm / 51.0 mm for maple variant), bevel angle (10°),
+**Contents:** Stave face width (48.7 mm / 51.0 mm for maple variant), bevel angle for the measured taper,
 miter angle per drum taper, length (610 mm / 622 mm), and grain direction.
 **Source CAD:** `CAD/CNC Sled/Ashiko Stave REV012316.SLDPRT`
 **Status:** SolidWorks drawing exists (`CAD/CNC Sled/Drawings/`); needs DXF export.
 
 ### D2 — Shell cross-section with head-bearing detail
-**Purpose:** Shows how stave edges meet, bearing-edge radius, and hoop seat geometry.
+**Purpose:** Shows how stave edges meet, bearing-edge radius, and three steel ring positions and folded skin path.
 **Contents:** Half-section of assembled shell at head end; OD, wall thickness at bearing edge,
 and edge radius target.
 **Source CAD:** `CAD/drum-body/Ashiko-REV012316.SLDPRT` (assembled cross-section)

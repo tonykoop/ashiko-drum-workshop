@@ -1,39 +1,866 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ashiko Drum-Building Workshop — Explorer</title>
-<style>
-:root{--ink:#2a2018;--walnut:#5b3a29;--accent:#a64b2a;--rule:#e7ddcc;--paper:#fcfaf5;--muted:#8a7d6b;--mono:ui-monospace,Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.55}
-.wrap{max-width:920px;margin:0 auto;padding:32px 20px 64px}
-header h1{font-size:30px;margin:.2em 0 .1em}.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
-.status{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 18px}
-section{margin:30px 0;padding-top:18px;border-top:1px solid var(--rule)}
-section h2{font-size:20px;color:var(--walnut);margin:.2em 0 .6em}
-p.intro{font-size:17px}
-.wf-frame{width:100%;height:660px;border:1px solid var(--rule);border-radius:8px;background:#fff;margin:6px 0}
-.wf-actions{margin:6px 0}
-.btn{display:inline-block;padding:7px 14px;border-radius:6px;text-decoration:none;font-family:var(--mono);font-size:13px;background:#efe7d8;color:var(--walnut)}
-.btn.primary{background:var(--accent);color:#fff}
-ul.files{font-family:var(--mono);font-size:14px;columns:2;gap:24px}
-ul.files a{color:var(--walnut)}
-.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:8px 0}
-.img-cell{margin:0}.img-cell img{width:100%;border:1px solid var(--rule);border-radius:6px;display:block;background:#fff}
-.img-cell figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
-.muted{color:var(--muted);font-size:13px}
-footer{margin-top:44px;color:var(--muted);font-size:12px;font-family:var(--mono)}
-</style></head>
-<body><div class="wrap">
-<header><span class="eyebrow">Instrument Explorer</span><h1>Ashiko Drum-Building Workshop</h1>
-<p class="status">Status: concept packet</p></header>
-<p class="intro">**Status: L4 V5 empirical packet** — validated by the 2015 workshop build of 16 drums. `validation.csv` captures nominal shell/head parameters; measured pitch values are pending re-measurement (workshop tuner readings were not recorded). `reference/acoustic-validation-checklist.md` defines pre-build and post-build acceptance gates.</p>
-<section id="wolfram"><h2><span class="eyebrow">Run it — Wolfram Cloud</span>Interactive acoustic model</h2>
-<div class="wf-actions"><a class="btn primary" href="https://www.wolframcloud.com/obj/wrfcoin/Musical_Instruments/percussion/ashiko-drum-workshop/ashiko-interactive" target="_blank" rel="noopener">&#8599; Open full interactive model</a></div><iframe class="wf-frame" src="https://www.wolframcloud.com/obj/wrfcoin/Musical_Instruments/percussion/ashiko-drum-workshop/ashiko-interactive" title="Interactive Wolfram model" loading="lazy"></iframe><p class="muted">Live interactive acoustic model (Wolfram Cloud, Public-Execute). Drag the sliders; every value is computed from <strong>estimate placeholders</strong> — pending measurement, not fabrication authority.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="hz-study" content="authored"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashiko workshop · Heifer Zephyr</title><style>:root {
+  --paper: #faf8f1;
+  --ink: #222f29;
+  --rust: #984021;
+  --sea: #21635b;
+  --rule: #cfcabb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    18px/1.58 Georgia,
+    serif;
+}
+main,
+header,
+footer {
+  width: min(90%, 1200px);
+  margin: auto;
+}
+header,
+nav,
+footer,
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  padding: 22px 0;
+  border-bottom: 1px solid;
+}
+footer {
+  border-top: 1px solid;
+  border-bottom: none;
+  padding-bottom: 45px;
+}
+nav,
+small,
+button,
+select,
+input,
+label,
+figcaption,
+.tag,
+.btn,
+.meta,
+footer,
+table {
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--rust);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 26px Georgia;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+nav a {
+  text-decoration: none;
+}
+.tag {
+  letter-spacing: 0.145em;
+  color: var(--rust);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+p {
+  max-width: 64ch;
+  margin: 12px 0 20px;
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.043em;
+  margin: 16px 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(50px, 6.2vw, 89px);
+}
+h2 {
+  font-size: clamp(34px, 4vw, 56px);
+}
+h3 {
+  font-size: 30px;
+}
+.lead {
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.43;
+}
+section {
+  border-top: 1px solid var(--rule);
+  padding: 42px 0;
+  scroll-margin-top: 12px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 42fr 53fr;
+  gap: 5%;
+  align-items: center;
+  padding: 45px 0;
+}
+.split,
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+}
+.cards {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 30px;
+}
+article {
+  padding: 21px 0;
+  border-top: 1px solid var(--rule);
+}
+.cards h3 {
+  margin: 10px 0;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.hero img {
+  height: clamp(340px, 36vw, 510px);
+}
+.split img {
+  aspect-ratio: 1.76;
+}
+figure {
+  margin: 0;
+}
+figcaption,
+small,
+.meta {
+  color: #4d594f;
+  margin: 9px 0;
+}
+.btn,
+button,
+select,
+input {
+  background: transparent;
+  border: 1px solid var(--ink);
+  padding: 11px 14px;
+  color: inherit;
+  border-radius: 2px;
+  max-width: 100%;
+  cursor: pointer;
+}
+.btn,
+button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--ink);
+  color: white;
+  font-weight: 600;
+}
+.btn:hover,
+button:hover {
+  background: var(--rust);
+  color: white;
+}
+input[type="search"] {
+  min-width: 0;
+  width: 100%;
+  cursor: text;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--rust);
+  padding: 0;
+}
+.panel {
+  padding: 26px;
+  background: #eeeadd;
+  margin: 20px 0;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.filters select {
+  width: 100%;
+}
+svg {
+  max-width: 100%;
+}
+output {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+  margin-top: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+td,
+th {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--rule);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 820px) {
+  .hero,
+  .cards,
+  .split,
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hero,
+  section {
+    padding: 28px 0;
+  }
+  .hero img {
+    height: auto;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .cards {
+    gap: 0;
+  }
+  nav {
+    gap: 14px;
+  }
+  .filters button {
+    justify-self: start;
+  }
+  h1 {
+    font-size: clamp(43px, 10vw, 68px);
+  }
+  table {
+    font-size: 12px;
+  }
+  td,
+  th {
+    padding: 7px 2px;
+  }
+}
+@media print {
+  header,
+  footer,
+  button,
+  .filters {
+    display: none;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  article,
+  figure {
+    break-inside: avoid;
+  }
+}
+.specimen,
+.hero img.specimen {
+  display: block;
+  aspect-ratio: 1.6;
+  object-fit: contain;
+  height: auto;
+  background: #f1eee5;
+}
+article small {
+  display: block;
+  font-size: 12px;
+}
+.portfolio-photos {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+.portfolio-photos img {
+  height: auto;
+  aspect-ratio: 2/1;
+  min-width: 0;
+}
+.portfolio-photos img:first-child {
+  grid-column: 1/-1;
+  aspect-ratio: 1.38;
+  object-position: 50% 20%;
+}
+
+.cards img[src$="ashiko-drum-workshop.webp"]{object-fit:cover;object-position:65% 74%}
+#instruments img{aspect-ratio:2.05}
+</style><header><a class="brand" href="https://tonykoop.github.io/library.html"><svg width="43" height="31" viewBox="0 0 43 31" aria-hidden="true"><path stroke="#984021" stroke-width="3" d="M2 4h39M2 11h33M2 18h25M2 25h19"/></svg>Heifer Zephyr</a>
+<nav><a href="https://tonykoop.github.io/">Tony Koop</a><a href="https://tonykoop.github.io/library.html">Library</a></nav></header><main><style>.ashiko .finished {
+  height: clamp(390px, 39vw, 525px);
+  position: relative;
+  overflow: hidden;
+}
+.ashiko .finished img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-58.4%, -65%);
+  width: 470%;
+  height: auto;
+  max-width: none;
+}
+.ashiko .chapters {
+  display: flex;
+  gap: 11px 22px;
+  flex-wrap: wrap;
+  font: 15px/1.45 system-ui;
+  padding: 16px 0 28px;
+}
+.ashiko .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 24px 0;
+}
+.ashiko .pair img {
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.ashiko .tall img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #ede8da;
+}
+.ashiko .wide img {
+  max-height: 460px;
+  object-fit: contain;
+  background: #ede8da;
+}
+.ashiko .wide {
+  margin: 22px 0;
+}
+.ashiko .chapters a:hover {
+  color: #90411e;
+}
+.ashiko .lesson {
+  max-width: 980px;
+  margin: auto;
+}
+.ashiko .lesson p,
+.ashiko li {
+  max-width: 74ch;
+}
+.ashiko .lesson h3 {
+  margin-top: 30px;
+}
+.ashiko .forms p {
+  font: 14px system-ui;
+  border-bottom: 1px solid #9e9683;
+  padding-bottom: 28px;
+}
+.ashiko #head svg {
+  width: 100%;
+  max-width: 790px;
+}
+.ashiko #weave-art {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.ashiko #weave-art svg {
+  display: block;
+  width: 100%;
+}
+.ashiko #weave-art figure {
+  background: #f1ecde;
+  padding: 8px;
+}
+.ashiko #weave-art figure.current {
+  outline: 2px solid #984021;
+}
+.ashiko .ropecontrol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ashiko .ropecontrol button[aria-pressed="true"] {
+  background: #984021;
+}
+@media (max-width: 680px) {
+  .ashiko .finished {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .ashiko .finished img {
+    width: 550%;
+  }
+  .ashiko .pair {
+    grid-template-columns: 1fr;
+  }
+  .ashiko #weave-art {
+    grid-template-columns: 1fr;
+  }
+  .ashiko #weave-art figure:not(.current) {
+    display: none;
+  }
+  .ashiko table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+  .ashiko table th:first-child {
+    width: 23%;
+  }
+}
+@page {
+  size: Letter;
+  margin: 0;
+}
+@media print {
+  body:has(.ashiko) {
+    margin: 0;
+    background: white;
+    font: 11pt/1.36 Georgia;
+    color: #222;
+    print-color-adjust: exact;
+  }
+  body:has(.ashiko) main {
+    width: auto;
+  }
+  .ashiko > div:not(.lesson),
+  .ashiko > section,
+  .ashiko .ropecontrol {
+    display: none !important;
+  }
+  .ashiko .lesson {
+    max-width: none;
+  }
+  .ashiko .lesson section {
+    position: relative;
+    box-sizing: border-box;
+    width: 8.5in;
+    height: 11in;
+    padding: 0.57in 0.67in 0.7in;
+    margin: 0;
+    break-after: page;
+    border: none;
+  }
+  .ashiko .lesson section:last-child {
+    break-after: auto;
+  }
+  .ashiko .lesson section:after {
+    position: absolute;
+    bottom: 0.36in;
+    left: 0.67in;
+    right: 0.67in;
+    border-top: 1px solid;
+    padding-top: 8px;
+    content: "HEIFER ZEPHYR     /     ASHIKO                                      TONY KOOP    •    WORKSHOP STUDY";
+    white-space: pre;
+    font: 9pt system-ui;
+    letter-spacing: 0.06em;
+  }
+  .ashiko .lesson h2 {
+    font-size: 26pt;
+    margin: 12px 0;
+  }
+  .ashiko .lesson h3 {
+    font-size: 16pt;
+    margin: 13px 0 6px;
+  }
+  .ashiko .lesson p {
+    margin: 6px 0 10px;
+    max-width: none;
+  }
+  .ashiko .lesson .lead {
+    font-size: 14pt;
+  }
+  .ashiko .lesson .wide {
+    margin: 12px 0;
+  }
+  .ashiko .lesson .wide img {
+    height: 2.75in;
+    background: white;
+  }
+  .ashiko .lesson .pair {
+    grid-template-columns: 1fr 1fr;
+    margin: 10px 0;
+  }
+  .ashiko .lesson .pair img {
+    width: 100%;
+    height: 2.25in;
+  }
+  .ashiko .lesson .tall img {
+    height: 2.6in;
+  }
+  .ashiko .lesson figcaption,
+  .ashiko .lesson .meta {
+    font: 9pt/1.35 system-ui;
+  }
+  .ashiko .lesson table {
+    font: 9pt/1.33 system-ui;
+  }
+  .ashiko .lesson th,
+  .ashiko .lesson td {
+    padding: 7px 4px;
+  }
+  .ashiko .lesson .forms p {
+    font-size: 10pt;
+    padding-bottom: 22px;
+  }
+  .ashiko #weave-art {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ashiko #weave-art figure {
+    display: block !important;
+    outline: 0 !important;
+  }
+  .ashiko .lesson section .tag {
+    border-bottom: 1px solid #777;
+    padding-bottom: 9px;
+  }
+}
+
+.ashiko .process-photo {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0;
+}
+.ashiko .process-photo h3 { margin-top: 0 }
+.ashiko .goatskins { grid-template-columns: 1fr 1.7fr }
+.ashiko .goatskins img { aspect-ratio: 4/5; object-position: center 30% }
+@media screen and (max-width: 680px) {
+  .ashiko .process-photo { grid-template-columns: 1fr }
+}
+@media print {
+  .ashiko .process-photo { gap: 16px; margin: 14px 0 }
+  .ashiko .goatskins { grid-template-columns: 1fr 2fr }
+  .ashiko .process-photo img { height: 2.1in; width: 100% }
+}
+</style><div class="ashiko"><div class="hero"><div><div class="tag">Percussion / Minneapolis, 2015</div><h1>Ashiko</h1><p class="lead">Eight of us built sixteen drums in a winter workshop. The first challenge was keeping 288 staves in order. The last was getting an even pull on the skin.</p><a class="btn" download href="workshop/ashiko/ashiko-workshop.pdf">Download build packet · 9 pages</a></div><figure><div class="finished"><img src="workshop/gallery/ashiko-drum-workshop.webp" alt="Finished ashiko with a taut hide, black rope diamonds and a tapered wooden shell"></div><figcaption>Finished ashiko from the July 2021 display. Notice the short row of diamonds near the lower ring.</figcaption></figure></div><div class="chapters"><a href="#stock">Materials</a><a href="#geometry">Joint calculator</a><a href="#glue">Glue-up</a><a href="#rings">Steel rings</a><a href="#head">Mount the head</a><a href="#verticals">Lacing</a><a href="#mali">Mali weave</a><a href="#record">Build log</a></div><section class="split"><div><div class="tag">From the shop</div><h2>How I learned to build drums</h2></div><div><p>I learned to build hand drums at Morgan Drums in St. Paul. In 2015, I brought seven friends together at a Minneapolis makerspace. We divided the lumber among builders and used a sled to repeat the compound cuts.</p><p>The ashiko comes from Yoruba musical traditions in West Africa. This guide follows our particular workshop method, with later photographs showing the steps that are hard to see on a finished drum.</p></div></section><section id="geometry">
+  <div class="tag">Geometry / Stave joints</div>
+  <h2>What changes when the shell tapers?</h2>
+  <p class="lead">
+    Looking down at an 18-stave rim, each piece still occupies 20°. Look along
+    the joint and the bevel changes as the wall leans inward.
+  </p>
+  <div class="panel">
+    <div class="split">
+      <div>
+        <label for="param">Staves per shell · <b id="number"></b></label>
+        <input id="param" type="range" min="8" max="36" step="1" value="18" />
+        <label for="lean">Wall lean from vertical · <b id="angle"></b></label>
+        <input
+          type="range"
+          id="lean"
+          min="0"
+          max="20"
+          step=".01"
+          value="7.29"
+        />
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button id="straight">Cylinder</button
+          ><button id="proportion">1.618 height ratio</button
+          ><button id="flare">12° flare</button
+          ><button id="example">9.2° lean</button
+          ><button id="again">Reset to V3</button>
+        </div>
+      </div>
+      <svg
+        viewBox="0 0 450 220"
+        id="plot"
+        role="img"
+        aria-label="End view of the rim and side view of a shell tapering toward its base"
+      ></svg>
+    </div>
+    <output id="answer" aria-live="polite"></output>
+    <p class="meta" id="scenario"></p>
+  </div>
+  <div class="split">
+    <div>
+      <h3>Three different angles</h3>
+      <p>
+        <b>Rim sector</b> is the turn around the center from one stave to the
+        next. <b>Edge bevel</b> is the tilt away from a square edge, measured
+        perpendicular to the long seam. <b>Side taper</b> is the angle of a long
+        edge relative to the centerline on the flat stave face.
+      </p>
+      <p>
+        Try the cylinder first. Then increase the wall lean, keeping the stave
+        count fixed. The bevel decreases while the side taper increases.
+      </p>
+    </div>
+    <div>
+      <h3>Which taper did we use?</h3>
+      <p>
+        The 19-inch V3 drawing shows a stave 1.75 inches wide at one end and
+        0.90 at the other. Assuming those widths share one face, the side taper
+        is about 1.28°. For 18 staves that implies about 7.29° of wall lean and
+        a 9.92° bevel.
+      </p>
+      <p>
+        The drawing marks 80.07° in the end view, or 9.93° from square in that
+        projection. The rounded dimensions and end view are useful cross-checks.
+        The workbook also explores a separate 12° flare.
+      </p>
+      <p class="meta">
+        These examples assume identical flat staves in a regular tapered shell.
+        The three decimals show the calculation, not shop precision. Check the
+        actual drawing and fixture before cutting. The 2015 build used the V3
+        stave design.
+      </p>
+      <details>
+        <summary>Check the trigonometry</summary>
+        <p>
+          Let α = 180° / stave count and φ = face lean from vertical. Edge bevel
+          = asin(sin α × cos φ). Side taper = atan(tan α × sin φ).
+        </p>
+        <p>
+          From one flat stave with face length L and widths W and w, side taper
+          = atan((W − w) / (2L)). For widths measured across flats on the same
+          surface, φ = atan((head width − foot width) / (2 × vertical height)).
+        </p>
+      </details>
+    </div>
+  </div>
 </section>
-<section id="images"><h2>Concept images</h2>
-<div class="img-grid"><figure class="img-cell"><img src="images/hero-render.png" alt="ashiko-drum-workshop — hero-render.png" loading="lazy"><figcaption>hero-render.png</figcaption></figure><figure class="img-cell"><img src="images/macro/multi-wood-stave-seams.png" alt="ashiko-drum-workshop — multi-wood-stave-seams.png" loading="lazy"><figcaption>multi-wood-stave-seams.png</figcaption></figure><figure class="img-cell"><img src="images/macro/rope-laced-goatskin-head.png" alt="ashiko-drum-workshop — rope-laced-goatskin-head.png" loading="lazy"><figcaption>rope-laced-goatskin-head.png</figcaption></figure></div><p class="muted">Concept renders — not fabrication authority.</p>
+<script>
+  (() => {
+    const el = (id) => document.getElementById(id),
+      rad = Math.PI / 180;
+    const ratio = Math.atan(0.25 / 1.618) / rad;
+    function show() {
+      const n = Number(el("param").value),
+        phi = Number(el("lean").value),
+        a = Math.PI / n,
+        p = phi * rad;
+      const bevel = Math.asin(Math.cos(p) * Math.sin(a)) / rad,
+        side = Math.atan(Math.sin(p) * Math.tan(a)) / rad;
+      el("number").textContent = n;
+      el("angle").textContent = phi.toFixed(2) + "°";
+      el("answer").textContent =
+        (360 / n).toFixed(2) +
+        "° rim sector · " +
+        bevel.toFixed(3) +
+        "° edge bevel · " +
+        side.toFixed(3) +
+        "° side taper";
+      el("scenario").textContent =
+        phi === 7.29 && n === 18
+          ? "V3 estimate from rounded dimensions. The side view illustrates lean only."
+          : phi === 0
+            ? "Straight sides. The bevel equals half the rim sector."
+            : Math.abs(phi - ratio) < 0.005
+              ? "Height 1.618 × head width, foot 0.5 × head width. Lean rounded to 0.01°."
+              : phi === 12
+                ? "12° flare example from the Ashikos worksheet."
+                : "Illustrative wall lean. The historical taper still needs confirmation.";
+      const point = (r, t) =>
+        [99 + r * Math.cos(t), 99 + r * Math.sin(t)].join(",");
+      let shape = "";
+      for (let i = 0; i < n; i++) {
+        const t = (2 * i - 1) * a;
+        shape +=
+          '<polygon points="' +
+          [
+            point(87, t),
+            point(87, t + 2 * a),
+            point(60, t + 2 * a),
+            point(60, t),
+          ].join(" ") +
+          '" stroke="#faf8f1" fill="' +
+          (i === 0 ? "#21635b" : i % 2 ? "#c79058" : "#a6643e") +
+          '"/>';
+      }
+      // Scale the front projection by its across-flat width and a fixed display height.
+      const h = 157,
+        top = 82,
+        foot = top - h * Math.tan(p);
+      for (let i = -Math.ceil(n / 4); i <= Math.ceil(n / 4); i++) {
+        const lo = Math.max(-Math.PI / 2, (2 * i - 1) * a),
+          hi = Math.min(Math.PI / 2, (2 * i + 1) * a);
+        if (lo >= hi) continue;
+        const q = (t, r, y) =>
+          [338 + (r * Math.sin(t)) / Math.cos(a), y].join(",");
+        shape +=
+          '<polygon stroke="#faf8f1" points="' +
+          [
+            q(lo, top, 19),
+            q(hi, top, 19),
+            q(hi, foot, 176),
+            q(lo, foot, 176),
+          ].join(" ") +
+          '" fill="' +
+          (i === 0 ? "#21635b" : i % 2 ? "#c79058" : "#a6643e") +
+          '"/>';
+      }
+      el("plot").innerHTML =
+        shape +
+        '<g text-anchor="middle" fill="#222f29" font-size="16"><text x="99" y="105">' +
+        n +
+        ' staves</text><text x="99" y="211">Rim</text><text x="338" y="211">Side view</text></g>';
+    }
+    el("param").oninput = el("lean").oninput = show;
+    for (const [id, v] of [
+      ["straight", 0],
+      ["proportion", ratio.toFixed(2)],
+      ["flare", 12],
+      ["example", 9.2],
+      ["again", 7.29],
+    ])
+      el(id).onclick = () => {
+        if (id === "again") el("param").value = 18;
+        el("lean").value = v;
+        show();
+      };
+    show();
+  })();
+</script>
+<div class="lesson"><section id="stock">
+<div class="tag">01 / Plan the build</div>
+<h2>One shell, three steel rings</h2>
+<p class="lead">The wood gives the drum its shape. Follow the pull of one rope and you can see how the head stays on.</p>
+<figure class="wide"><img src="workshop/gallery/ashiko-drum-workshop.webp" alt="Finished tapered hand drums in a display tent"><figcaption>July 2021 • The upright ashiko at the front shows how the lower ring seats on the taper. This photograph comes from a later display.</figcaption></figure>
+<table><thead><tr><th>Per drum</th><th>Workshop estimate</th><th>Check before committing</th></tr></thead><tbody>
+<tr><td>Shell</td><td>18 staves • 5.3 board feet of 8/4 hardwood budgeted</td><td>Match the drawing revision to stock and turning allowance.</td></tr>
+<tr><td>Steel</td><td>Two large rings and one smaller ring • ¼ in stock</td><td>Fit the actual shell. The stock thickness is not a ring diameter.</td></tr>
+<tr><td>Head</td><td>One goatskin</td><td>Leave enough material for the fold and a handhold all around.</td></tr>
+<tr><td>Lacing</td><td>About 100 ft of 3/16 in low-stretch double-braid polyester</td><td>Budget for both sets of ring loops, verticals and a tuning tail.</td></tr>
+<tr><td>Wrap</td><td>2 in fabric strip • 60 in listed</td><td>Measure the actual wrap with overlaps. Have extra on hand.</td></tr>
+<tr><td>Shop supplies</td><td>Wood glue, cauls, clamping cord or straps, abrasives and finish</td><td>Keep clamping cord separate from the final lacing.</td></tr></tbody></table>
+<p class="meta">Quantities come from the November 2014 planning sheet for the 2015 workshop. Confirm stock and hardware against your own drum before ordering.</p>
 </section>
-<section id="files"><h2>Build packet</h2>
-<ul class="files"><li><a href="visual-output-register.csv" target="_blank">visual-output-register.csv</a></li><li><a href="validation.csv" target="_blank">validation.csv</a></li></ul></section>
-<footer>Generated by wolfram-cloud-sync/generate_explorer.py · ashiko-drum-workshop</footer>
-</div></body></html>
+<section id="layout">
+<div class="tag">02 / Stave preparation</div>
+<h2>Keep the order through every cut</h2>
+<figure class="wide"><img src="workshop/staves.webp" alt="Two labeled groups of tapered wooden staves on a bench"><figcaption>Douglas fir staves for #009, “Mister Zephyr”, in 2021. The writing on the inside faces will disappear when the shell closes.</figcaption></figure>
+<h3>1. Choose the drawing and prepare the stock</h3>
+<p>Choose one stave revision. Mark the head end, foot end, inside face and reference edge. Prepare a flat reference face and square edge. Bring the boards to consistent thickness, rough length and width with the specified waste allowance. Lay out the grain and color sequence before shaping the long joints.</p>
+<h3>2. Prove the taper on scrap</h3>
+<p>Transfer the wide and narrow end widths to the same face. Check a mirrored pair against the sled drawing. The 18-stave rim advances 20° at every seam, but the bevel on a tapered face is less than 10°. Use the geometry study to check the projection. Establish the machine setup from the fixture drawing and a test joint.</p>
+<h3>3. Dry-fit the entire shell</h3>
+<p>Number the staves 1–18. Wrap the group loosely, sight along the seams and look for daylight at both ends. Compare the diagonals across the head and foot. Correct a gap at its source before adding glue. Mark seams 9–10 and 18–1 as the two closing joints.</p>
+<p class="meta">The 19 in V3 drawing and the longer shell records describe different dimensions. Do not combine their lengths or use these illustrations as templates.</p>
+</section>
+<section id="glue">
+<div class="tag">03 / Glue-up</div>
+<h2>Two sets of nine</h2>
+<div class="pair">
+<figure><img src="workshop/ashiko/align.webp" alt="Builders arranging a taped row of staves at the glue-up table"><figcaption>Keep the staves in sequence as the row rolls into a half shell.</figcaption></figure>
+<figure><img src="workshop/ashiko/clamp.webp" alt="Builders closing the joints with bands around a tapered shell"><figcaption>Check both ends as the clamps come up to pressure.</figcaption></figure></div>
+<figure><svg viewBox="0 0 620 105" role="img" aria-label="Two groups of nine staves. Leave the joints between nine and ten, and eighteen and one, for the final glue-up."><rect x="7" y="10" width="29" height="55" fill="#98542f"/><text x="21" y="45" fill="white" font-size="16" text-anchor="middle">1</text><rect x="39" y="10" width="29" height="55" fill="#98542f"/><text x="53" y="45" fill="white" font-size="16" text-anchor="middle">2</text><rect x="71" y="10" width="29" height="55" fill="#98542f"/><text x="85" y="45" fill="white" font-size="16" text-anchor="middle">3</text><rect x="103" y="10" width="29" height="55" fill="#98542f"/><text x="117" y="45" fill="white" font-size="16" text-anchor="middle">4</text><rect x="135" y="10" width="29" height="55" fill="#98542f"/><text x="149" y="45" fill="white" font-size="16" text-anchor="middle">5</text><rect x="167" y="10" width="29" height="55" fill="#98542f"/><text x="181" y="45" fill="white" font-size="16" text-anchor="middle">6</text><rect x="199" y="10" width="29" height="55" fill="#98542f"/><text x="213" y="45" fill="white" font-size="16" text-anchor="middle">7</text><rect x="231" y="10" width="29" height="55" fill="#98542f"/><text x="245" y="45" fill="white" font-size="16" text-anchor="middle">8</text><rect x="263" y="10" width="29" height="55" fill="#98542f"/><text x="277" y="45" fill="white" font-size="16" text-anchor="middle">9</text><rect x="322" y="10" width="29" height="55" fill="#24645b"/><text x="336" y="45" fill="white" font-size="16" text-anchor="middle">10</text><rect x="354" y="10" width="29" height="55" fill="#24645b"/><text x="368" y="45" fill="white" font-size="16" text-anchor="middle">11</text><rect x="386" y="10" width="29" height="55" fill="#24645b"/><text x="400" y="45" fill="white" font-size="16" text-anchor="middle">12</text><rect x="418" y="10" width="29" height="55" fill="#24645b"/><text x="432" y="45" fill="white" font-size="16" text-anchor="middle">13</text><rect x="450" y="10" width="29" height="55" fill="#24645b"/><text x="464" y="45" fill="white" font-size="16" text-anchor="middle">14</text><rect x="482" y="10" width="29" height="55" fill="#24645b"/><text x="496" y="45" fill="white" font-size="16" text-anchor="middle">15</text><rect x="514" y="10" width="29" height="55" fill="#24645b"/><text x="528" y="45" fill="white" font-size="16" text-anchor="middle">16</text><rect x="546" y="10" width="29" height="55" fill="#24645b"/><text x="560" y="45" fill="white" font-size="16" text-anchor="middle">17</text><rect x="578" y="10" width="29" height="55" fill="#24645b"/><text x="592" y="45" fill="white" font-size="16" text-anchor="middle">18</text><g font-size="17" fill="#23382c" text-anchor="middle"><text x="150" y="90">Half A · eight seams</text><text x="465" y="90">Half B · eight seams</text></g></svg></figure><h3>4. Rehearse with the cauls</h3>
+<p>Place staves 1–9 in order with the broad ends together. Position the shaped supports, called cauls, so the half can close without sliding down the taper. Lay out the clamps or cord, tape, glue, spreader and cleanup supplies. Run the entire sequence dry.</p>
+<h3>5. Glue the first half</h3>
+<p>Spread a continuous, even film of wood glue on the eight mating seams. Leave both outside edges dry. Close the joints in order, seat the half against its supports and bring up the clamping pressure in small passes. Check that one stave has not crept past its neighbor. Clean accessible squeeze-out and let the adhesive cure as directed.</p>
+<h3>6. Repeat, then fit the halves</h3>
+<p>Repeat for staves 10–18. Set the two cured halves together without glue. Both long seams should meet at once, without rocking. Check for twist and correct the mating surfaces before proceeding.</p>
+<h3>7. Close the last two seams</h3>
+<p>Apply glue to the two closing joints. Align the head and foot marks, then tension the straps evenly. Check the opening across several diameters before the glue sets. Keep the shell supported until cured. Inspect every seam before mounting the shell for turning.</p>
+</section>
+<section id="shell">
+<div class="tag">04 / Shape and finish</div>
+<h2>The surface under the skin</h2>
+<div class="pair"><figure><img src="workshop/ashiko/turn.webp" alt="A wood shell mounted horizontally at the lathe"><figcaption>Workshop turning setup. The fixture supports the hollow shell from inside.</figcaption></figure>
+<figure><img src="workshop/ashiko/rim.webp" alt="Looking inside the tapered shell across its finished wooden rim"><figcaption>Inspect the rim and all eighteen joints before mounting the head.</figcaption></figure></div>
+<h3>8. Check the mounting and wall</h3>
+<p>Have the shop lead verify the fixture, the workholding and the glued shell before turning. On the stopped setup, check clearance through a full rotation. Preserve the planned wall thickness and compare measurements at the head, middle and foot as the outside takes shape.</p>
+<h3>9. Prepare the bearing edge</h3>
+<p>The bearing edge is the narrow surface where the skin leaves the drum and turns down the outside. Check it against a flat reference. Mark high spots, inspect each seam for dried glue and smooth the transition all around. Run a cloth over it. A snag points to a spot that could damage the skin.</p>
+<div class="process-photo lacquer"><figure><img src="workshop/ashiko/lacquer.webp" alt="A builder applies lacquer to a striped ashiko shell supported horizontally between two uprights."><figcaption>Applying lacquer. The stand supports the shell from inside, leaving the outside clear.</figcaption></figure><div><h3>10. Finish and measure</h3>
+<p>Sand through the chosen abrasive sequence, remove dust and test the finish on an offcut. The shell shown here received a lacquer finish. Allow the finish to cure according to the product instructions before fitting the rings. Measure the outside diameter in two directions at the head and at the proposed lower ring position. Record the dimensions on the last sheet.</p></div></div>
+<p class="meta">Review the actual lathe fixture and shop procedures before machining. This packet does not specify a lathe speed or certify a mounting arrangement.</p>
+</section>
+<section id="rings">
+<div class="tag">05 / Hardware</div>
+<h2>Where each ring goes</h2>
+<figure class="wide"><img src="workshop/ashiko/rings.webp" alt="Rope, looped rings and inverted ashiko shell on the workbench"><figcaption>December 2021 • The shell is upside down. The smaller anchor ring seats up the taper from the narrow foot.</figcaption></figure>
+<h3>11. Fit all three steel rings</h3>
+<p><b>Flesh ring.</b> One large ring goes inside the skin fold. It has no rope loops. <b>Crown ring.</b> The other large ring carries the upper loops and presses down on the fold. <b>Lower anchor.</b> The small ring slides over the foot and seats against the widening shell. It takes the other end of the pull.</p>
+<p>Check the rings for roundness, burrs and rough welds. Test the upper pair with a sample of the actual folded hide and wrap. Both must sit level without pinching the skin or slipping past one another. Check the lower ring cannot ride up to the head.</p>
+<h3>12. Wrap the steel and tie the cradles</h3>
+<p>Cover each ring with a smooth overlapping fabric wrap. Mark quarters on the crown and anchor. Divide the same number of attachment loops evenly around each, with tighter spacing on the smaller ring. Use a separate cord for each ring. Fit a bight around the ring, bring both strands through the bight and dress the hitch. Leave a consistent cradle between neighboring hitches. Face the openings outward.</p>
+<p>Count the usable loops twice. Mark corresponding starts and quarter points. Dry-thread the first few stations to confirm the rope passes freely before preparing the skin.</p>
+</section>
+<section id="head">
+<div class="tag">06 / Mount the goatskin</div>
+<h2>Fold the skin around the flesh ring</h2>
+<figure>
+<svg viewBox="0 0 660 242" role="img" aria-label="Cross section through one rim. Skin crosses the bearing edge, passes down beside the shell, turns under the plain flesh ring and folds up through it. The crown bears on the fold.">
+<rect width="660" height="242" fill="#f1ecde"/>
+<path d="M188 219V74Q188 43 218 43Q244 43 244 74L217 219Z" fill="#bb8350" stroke="#684424"/>
+<circle cx="289" cy="123" r="19" fill="#243e40"/><circle cx="292" cy="76" r="19" fill="#316c6b"/>
+<path d="M26 38H220Q250 38 250 74V123C250 165 319 165 319 123C319 94 262 109 262 96V34" fill="none" stroke="#aa4521" stroke-width="6" stroke-linecap="round"/>
+<path d="M292 53Q332 38 339 74L324 207" stroke="#243e40" stroke-width="5" fill="none"/>
+<g fill="#243b31" font-family="system-ui" font-size="17"><text x="26" y="26">Playing surface</text><text x="29" y="104">Bearing edge</text><text x="29" y="192">Shell</text><text x="404" y="59">Crown ring with loops</text><text x="404" y="120">Flesh ring inside fold</text><text x="404" y="160">Goatskin</text><text x="404" y="207">To lower anchor</text></g>
+<path stroke="#51452c" fill="none" d="M149 100L204 48M85 187H205M307 73L393 54M302 122L394 115M294 154H394M331 201H394"/></svg>
+<figcaption>One side of the head, in section. Follow the rust-colored skin path. Ring clearances are enlarged.</figcaption></figure>
+<div class="process-photo goatskins"><figure><img src="workshop/ashiko/goatskins.webp" alt="Rolled goatskins soaking in a bucket of water, with hair visible along the folds."><figcaption>Goatskins soaking in water. These hides still have hair on them. The original workshop materials list specified hairless skins.</figcaption></figure><div><h3>13. Prepare and center the hide</h3>
+<p>Seat the lower anchor before fitting the top. Inspect the hide against light for holes or thin spots. Follow the supplier’s soaking directions until it folds evenly without stiffness. Center the skin over the rim, spine line across the middle if visible. Check the overhang in all four quadrants.</p></div></div>
+<h3>14. Capture the fold</h3>
+<p>Lower the plain flesh ring over the draped hide around the shell. Bring the loose edges up around the outside of the ring and back through its center. Gather the excess evenly. Set the looped crown on top of the covered ring. Keep the loops free of the fold. Check that the flesh ring remains captured all the way around.</p>
+<h3>15. Seat without final tension</h3>
+<p>Hold the stack level with loose temporary ties at opposite quarters. Smooth folds out of the playing area and confirm the skin is still centered. Leave the surplus untrimmed until the rings are seated and secure.</p>
+</section>
+<section id="verticals">
+<div class="tag">07 / Ropework</div>
+<h2>Chase the slack around the drum</h2>
+<div class="pair tall"><figure><img src="workshop/ashiko/lace.webp" alt="Loose vertical lacing between the rings with a working coil on the floor"><figcaption>Thread the full circumference before tightening.</figcaption></figure><figure><img src="workshop/ashiko/seat.webp" alt="Rope verticals surrounding a seated head with surplus skin gathered above the rim"><figcaption>Seated head with surplus hide still visible. The verticals carry the initial tension.</figcaption></figure></div>
+<figure class="ropepath"><svg viewBox="0 0 600 135" role="img" aria-label="Lacing path across four crown cradles and three lower cradles">
+<g fill="none" stroke="#1c5853" stroke-width="5"><path d="M147 22H554 M198 112H508"/><path d="M171 22q10 34 20 0M281 22q10 34 20 0M391 22q10 34 20 0M501 22q10 34 20 0M226 112q10 -34 20 0M336 112q10 -34 20 0M446 112q10 -34 20 0"/></g>
+<path d="M167 39L181 29L236 104L291 29L346 104L401 29L456 104L511 29L541 70" fill="none" stroke="#a14726" stroke-linejoin="round" stroke-width="4"/>
+<g font-family="system-ui" font-size="16" fill="#293d34"><text x="8" y="29">Crown</text><text x="8" y="116">Lower anchor</text><text x="174" y="16">1</text><text x="285" y="16">2</text><text x="395" y="16">3</text><text x="505" y="16">4</text><text x="230" y="131">1</text><text x="340" y="131">2</text><text x="450" y="131">3</text></g></svg><figcaption>Unrolled lacing path. The horizontal spacing is exaggerated so you can trace the cord.</figcaption></figure><h3>16. Lace the verticals</h3>
+<p>With the drum upright, mark one crown loop and its matching lower loop. Reserve a tail for securing the start. Lead the cord from crown 1 to anchor 1, then back through crown 2. Return to anchor 2 and up to crown 3. Continue around, matching the marks at each quarter. Keep adjacent runs untwisted and save the working end for tuning.</p>
+<h3>17. Level the crown</h3>
+<p>Draw slack from one run into the next, always moving toward the free end. Repeat in light passes. Compare the distance from the rim to the crown at four points. If one side drops, back off and reseat the stack. Remove the temporary ties as the lacing takes over.</p>
+<h3>18. Dry, then tension</h3>
+<p>Secure the cord under light seating tension. Let the head dry fully before tuning. Once dry, redistribute slack around the verticals in small passes. Secure the last run while retaining the free tail. Stop if a ring tilts, the skin slips or a joint opens.</p>
+</section>
+<section id="mali">
+<div class="tag">08 / Fine tuning</div>
+<h2>The Mali weave</h2>
+<p class="lead">The long verticals hold the head down. A second pass with the working tail crosses neighboring verticals, taking up a little more rope at each pair.</p>
+<div class="ropecontrol" role="group" aria-label="Follow the working tail"><button aria-pressed="true">1 · Across</button><button aria-pressed="false">2 · Return</button><button aria-pressed="false">3 · Lock</button></div><div id="weave-art"><figure class="current"><svg viewBox="0 0 220 177" role="img" aria-label="Cross in front of A and B."><g font-size="18" text-anchor="middle"><text x="66" y="23">A</text><text x="150" y="23">B</text></g><path d="M66 33V165M150 33V165" stroke="#225b59" stroke-width="13"/><path d="M18 62H184" stroke="#ae451d" stroke-width="9" fill="none"/><path d="M177 51l18 11-18 11" fill="#ae451d"/></svg><figcaption>1. Cross in front of A and B.</figcaption></figure><figure class=""><svg viewBox="0 0 220 177" role="img" aria-label="Behind B, then in front of A."><g font-size="18" text-anchor="middle"><text x="66" y="23">A</text><text x="150" y="23">B</text></g><path d="M66 33V165M150 33V165" stroke="#225b59" stroke-width="13"/><path d="M18 62H184" stroke="#ae451d" stroke-width="9" fill="none"/><path d="M184 62C211 62 211 100 184 100H30" fill="none" stroke="#ae451d" stroke-width="9"/><path d="M150 89v22" stroke="#225b59" stroke-width="13"/><path d="M37 89l-18 11 18 11" fill="#ae451d"/></svg><figcaption>2. Behind B, then in front of A.</figcaption></figure><figure class=""><svg viewBox="0 0 220 177" role="img" aria-label="Behind both and out to the right."><g font-size="18" text-anchor="middle"><text x="66" y="23">A</text><text x="150" y="23">B</text></g><path d="M66 33V165M150 33V165" stroke="#225b59" stroke-width="13"/><path d="M18 62H184" stroke="#ae451d" stroke-width="9" fill="none"/><path d="M184 62C211 62 211 100 184 100H30" fill="none" stroke="#ae451d" stroke-width="9"/><path d="M150 89v22" stroke="#225b59" stroke-width="13"/><path d="M30 100C5 100 5 139 30 139H193" stroke="#ae451d" fill="none" stroke-width="9"/><path d="M66 128v22M150 128v22" stroke="#225b59" stroke-width="13"/><path d="M187 128l18 11-18 11" fill="#ae451d"/></svg><figcaption>3. Behind both and out to the right.</figcaption></figure></div><script>
+    document.querySelectorAll('.ropecontrol button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.ropecontrol button').forEach((v,j)=>v.setAttribute('aria-pressed',i===j));document.querySelectorAll('#weave-art figure').forEach((v,j)=>v.classList.toggle('current',i===j))})
+    </script>
+<h3>19. Practice one locking diamond</h3>
+<p>Use two loose practice cords first. Face the drum and read left to right. “Over” means toward you and “under” means between the rope and shell. Select two adjacent verticals, A then B, near the lower ring.</p>
+<ol><li>Take the working tail across the front of A and B.</li><li>Turn behind B. Return to the left across the front of A.</li><li>Turn behind A and pass behind both verticals to the right. Draw the tail sideways until the pair crosses. Seat the crossing low and check the tension.</li></ol>
+<h3>20. Listen between crossings</h3>
+<p>Tap at a consistent distance from the rim, moving through four marked positions. If the sound needs more tension, repeat in the same direction on the next unused pair. Stop once the response is even. Secure the tail. A complete row is not a requirement.</p>
+<p class="meta">This is one locking pattern, adapted from the illustrated Rhythm House Drums demonstration. Knot variants exist. Use their photos to check the path before tensioning a real head.</p>
+</section>
+<section id="record">
+<div class="tag">09 / Build record</div><h2>What did the finished drum sound like?</h2>
+<p>Our workshop record preserves the geometry and the build process. We did not record tuner readings in 2015. Use the same tap and microphone position for each comparison. Keep the recording ID with the drum.</p>
+<div class="forms"><p>Drum ID / date / builder / wood</p><p>Drawing revision / stave count / wall lean / measured bevel</p><p>Head and foot diameters / finished height / units</p><p>Flesh, crown and lower ring inside diameters after wrapping</p><p>Upper and lower loop counts / cord diameter / working length</p><p>Skin preparation / dry date / seating check</p></div>
+<table><thead><tr><th>Position</th><th>Crown drop</th><th>Dry verticals</th><th>After weave</th><th>Notes</th></tr></thead><tbody><tr><td>12 o’clock</td><td></td><td></td><td></td><td></td></tr><tr><td>3 o’clock</td><td></td><td></td><td></td><td></td></tr><tr><td>6 o’clock</td><td></td><td></td><td></td><td></td></tr><tr><td>9 o’clock</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<div class="forms"><p>Recording ID / strike position / remaining work</p></div>
+<p class="meta">Record the observed note or frequency only when repeatable. Otherwise describe the sound. This study is not a certified cut list.</p>
+<p class="meta">Sources · Tony Koop, <a href="https://github.com/tonykoop/ashiko-drum-workshop">Ashiko workshop archive</a>, original <a href="https://github.com/tonykoop/ashiko-drum-workshop/blob/main/BOM/Ashiko-BOM-Final.pdf">materials sheet</a> and later shop photographs. Head and rope path adapted from <a href="https://www.rhythmhousedrums.com/how-to-rehead-djembe/">Rhythm House Drums</a>. See also <a href="https://africaheartwoodproject.org/tune-djembe/">Africa Heartwood Project</a> for tuning.</p>
+</section>
+</div></div></main><footer><span>Tony Koop · Workshop archive</span><a href="#">Back to top ↑</a></footer></html>

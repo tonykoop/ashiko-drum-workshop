@@ -16,7 +16,7 @@ notes column of `sourcing.csv`.
 | Head | TBD diameter, natural goatskin or synthetic | TBD | TBD | Confirm fit with shell OD |
 | Shell stock | TBD species, thickness, board-feet | TBD | TBD | Per cut-list.csv |
 | Tensioning hardware | TBD style (rope / lug / rod) | TBD | TBD | Per design.md |
-| Counter-hoop | TBD diameter, steel or wood | TBD | TBD | Match head OD |
+| Steel ring set | Two large rings and a smaller anchor | 3 per drum | TBD | Verify fit on finished shell with hide and wrap |
 | Finish | TBD (oil / wax / shellac) | TBD | TBD | Food-safe if skin contact |
 
 ## Preferred Suppliers

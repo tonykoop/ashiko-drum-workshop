@@ -3,9 +3,10 @@ LBR-CHR,Cherry hardwood lumber (4/4 surfaced),4,board_foot,4.50,18.00,Youngblood
 LBR-MAPl,Hard maple hardwood lumber (4/4 surfaced),2,board_foot,3.75,7.50,Youngblood Lumber Minneapolis,Used for wider 292 mm variant drums
 LBR-PAD,Padauk hardwood (4/4 surfaced),0.5,board_foot,8.00,4.00,Youngblood Lumber Minneapolis,Accent stave splices; small quantity per drum
 LBR-PUR,Purpleheart hardwood (4/4 surfaced),0.25,board_foot,9.00,2.25,Youngblood Lumber Minneapolis,Accent stave splices; very small quantity
-HEAD-GSK,Goatskin drum head (hairless, pre-cut circle),1,each,14.00,14.00,African Rhythm Imports or local drumming supplier,Soaked before mounting; 25 mm wrap allowance beyond shell OD
-ROPE-3_16,3/16" double-braided polyester rope,100,foot,0.06,6.00,Hardware store / rope supplier,~100 ft per drum for mali weave; check tension consistency
-HOOP-WD,Wood hoop (steam-bent ash or oak ring),1,each,4.00,4.00,Sourced or shop-bent from 3/4 in ash strip,Head is wrapped over this hoop before lacing
+HEAD-GSK,Hairless goatskin,1,each,14.00,14.00,Drum skin supplier,Allow enough margin to fold around the flesh ring and grip outside the crown
+ROPE-3_16,3/16" double-braided polyester rope,100,foot,0.06,6.00,Hardware store / rope supplier,Budget for both ring loops plus verticals and a Mali weave tail
+RING-STEEL,Prefabricated 1/4 in steel rings,3,each,4.00,12.00,See original workshop estimate,Two large (flesh and crown) plus one smaller lower anchor. Low estimate from BOM/Ashiko-BOM-Final.pdf
+WRAP,Fabric strip 2 in wide,60,in,,,Workshop estimate,Confirm actual wrap length
 GLUE-T3,Titebond III wood glue,0.25,pint,3.00,0.75,Woodcraft or hardware store,Waterproof; used for stave glue-up
 LACQ-OIL,Oil + lacquer finish (Tung oil + spray lacquer),0.125,quart,6.00,0.75,Hardware / finishing store,Two coats oil + two coats lacquer; sanded between
 SAND-SET,Sandpaper assortment (80/120/180/220 grit),1,set,2.00,2.00,Hardware store,Progressive grits; finish with 220 before lacquer

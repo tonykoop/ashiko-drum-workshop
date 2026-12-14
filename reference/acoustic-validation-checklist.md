@@ -27,14 +27,13 @@ the original 2015 workshop.
 
 ### Head preparation
 
-- [ ] Goatskin head soaked in room-temperature water for 15–20 min.
+- [ ] Goatskin prepared to supplier instructions and evenly flexible.
 - [ ] No visible holes, tears, or thin spots in the head membrane before seating.
-- [ ] Head diameter at least 25 mm larger than shell bearing-edge OD on each
-  side (allows wrap over hoop without pinching).
+- [ ] Sufficient skin margin to fold continuously around the flesh ring.
 
-### Rope and hoop
+### Rope and steel rings
 
-- [ ] Hoops debarked and any sharp edges sanded before head wrap.
+- [ ] Flesh, crown and lower steel rings smooth, fabric wrapped and correctly seated. Loop counts match.
 - [ ] Rope type confirmed consistent across all drums in the batch
   (substituting cord diameter or fiber mid-batch changes tuning range and
   sustain character).
@@ -61,12 +60,12 @@ the original 2015 workshop.
 - [ ] Open tone (palm flat on center) clearly lower in pitch than slap tone
   (fingers on edge). If tones are close together, head may be overtensioned.
 - [ ] Bass tone (thumb press near center, other hand mutes) rings cleanly.
-- [ ] No buzzing or sympathetic rattle from loose hoops, rope, or glue joint.
+- [ ] No buzzing or sympathetic rattle from loose steel rings, rope, or glue joint.
 
 ### Safety and ergonomics
 
 - [ ] Head firmly seated; no audible creak under normal playing pressure.
-- [ ] No sharp rope ends exposed above the hoop wrap level.
+- [ ] No sharp rope ends exposed above the crown ring wrap level.
 - [ ] Shell shows no cracking at glue lines after first tuning cycle.
 - [ ] Drum sits level on a flat surface without rocking.
 

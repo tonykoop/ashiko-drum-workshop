@@ -23,7 +23,7 @@ SolidWorks CAD authority is in `CAD/`; stave-cut geometry is in `CAD/CNC Sled/`.
 
 **Reference:** `skills/stave-construction-compound-miter.md`, `drawings/Stave-Cutting-Process.pdf`
 
-1. Set up the compound miter sled (`CAD/CNC Sled/`) — verify bevel angle (10°) against reference gauge.
+1. Set up the compound miter sled (`CAD/CNC Sled/`) — verify the compound bevel for the actual taper against the drawing and a test joint.
 2. For each stave: bevel both long faces using the sled fence, then miter-cut both ends.
 3. Dry-fit all 18 staves into a ring before glue-up. Accept only if: all joints close cleanly, no more than 0.5 mm gap at any joint, and the ring holds its shape without clamps.
 4. Label each stave with its position number in the ring (see `drawings/Stave-Labels-Avery-5160.pdf`).
@@ -59,21 +59,19 @@ SolidWorks CAD authority is in `CAD/`; stave-cut geometry is in `CAD/CNC Sled/`.
 4. Apply two coats spray lacquer; sand lightly with 400 grit between coats.
 5. Final wipe-down with tack cloth before heading.
 
-## Stage 7 — Ropework
+## Stage 7 — Three steel rings and the head
 
-1. Bend head hoop to shell OD ± 1 mm; confirm fit before soaking head.
-2. Soak goatskin head 15–20 minutes in room-temperature water; check for full flexibility.
-3. Center head over hoop; wrap and pin with temporary ties.
-4. Lace rope in mali-weave pattern from top hoop to bottom anchor.
-5. Alternately tighten opposite pairs of laces to draw head down evenly.
-6. Allow head to dry completely under initial tension before final tuning.
+The workshop bill of materials (BOM/Ashiko-BOM-Final.pdf, item 2) and the maker specify three prefabricated steel rings. Check fit on the finished shell. The 1/4 inch figure describes the steel stock, not the ring diameter.
+
+1. Check all joints for burrs and cover the steel with fabric. Leave one large ring plain for the skin fold. Tie evenly spaced cradle loops to the other large ring (crown) and the smaller lower anchor, with equal counts on both. Check the count twice.
+2. Slip the lower ring up from the foot until it seats evenly on the taper. Prepare the hairless goatskin according to its supplier until evenly pliable. Center it over the smooth bearing edge.
+3. Lower the plain flesh ring over the draped skin. Bring the excess hide up around that ring and back through its center. Set the looped crown ring above it with its loops accessible outside. Check for a continuous fold and no trapped pleats.
+4. Lace the long rope between corresponding loops. Work loosely around the shell and keep a free tail for tuning. Level the crown by moving slack along the rope in small passes. Retain only seating tension until fully dry.
 
 ## Stage 8 — Final tuning and acceptance
 
-1. After head has dried at initial tension (~12–24 hours), re-tension all laces evenly.
-2. Use a tuning mallet or hand technique to check tone uniformity around the head circumference.
-3. Record observed pitch (Hz + note name) in `validation.csv` if a chromatic tuner is available.
-4. Acceptance criteria per `reference/acoustic-validation-checklist.md`:
-   - Head seats flat without rocking (no out-of-round gap at edge)
-   - Tone consistent within ±½ step at 4 quadrants of the head
-   - No creak or movement at glue lines under hand tension
+1. After drying, take up the verticals progressively and compare the ring height at four points. Secure the vertical tension. Stop on slipping hide, damage or a cocked ring.
+2. If further tuning is needed, work the free tail near the lower ring. For the locking Mali weave, take the tail across two adjacent verticals A and B, behind B, across A on the return and behind A and B toward the next pair. Draw the crossing into place. Check tone after each pair and secure the tail.
+3. Compare light taps equally far from the rim at four points. Log the pitches and response in validation.csv. Historical tuner readings are unavailable.
+
+See [Rhythm House Drums’ illustrated Ashiko demonstration](https://www.rhythmhousedrums.com/how-to-rehead-djembe/) for the fold, loops and locking weave. This is a reference method, not a record of every builder’s knots.

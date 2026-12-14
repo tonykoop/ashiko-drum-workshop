@@ -22,9 +22,7 @@ walk axially during turning. This can damage the bearing edge. Check for play be
 starting the lathe. The V2 shaft revision (`CAD/lathe-fixture/`) addressed V1 slippage.
 
 ### R4 — Head over-soak or under-soak (MEDIUM)
-Goatskin soaked less than 12 minutes will not stretch to seat properly over the hoop.
-Soaked more than 30 minutes it may weaken and tear on tightening. Aim for 15–20 minutes
-in room-temperature water; check for full flexibility before mounting.
+Follow the skin supplier’s preparation directions. Check for uniform flexibility and sufficient margin for the fold around the steel flesh ring. Allow full drying before final tension.
 
 ### R5 — Out-of-round shell at heading (HIGH)
 A shell with OD variance > 2 mm across perpendicular diameters will not seal the head

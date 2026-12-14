@@ -20,7 +20,7 @@ detail.
 | Part | Image required | Authority | Notes |
 |------|---------------|-----------|-------|
 | Shell / body | Yes | concept only | Show stave pattern or sheet metal form |
-| Head + hoop | Yes | concept only | Show tensioning hardware |
+| Head + three steel rings | Yes | concept only | Show tensioning hardware |
 | Hardware detail | Yes | concept only | Lug / rope / rod close-up |
 | Finished instrument | Yes | prototype photo | Primary visual BOM entry |
 

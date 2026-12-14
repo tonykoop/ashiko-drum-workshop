@@ -7,7 +7,7 @@ Pitch measurements pending re-capture (workshop tuner readings were not recorded
 ## Instrument summary
 
 The ashiko is a West African hand drum of Yoruba origin — conically tapered staved hardwood shell,
-goatskin head, rope-mali tuning. Tone character sits between djembe (deeper, resonant bass) and
+goatskin head and three steel rings. The crown ring bears on the wrapped flesh ring. Vertical lacing connects the crown to the smaller lower anchor, with a Mali weave for fine adjustment. Tone character sits between djembe (deeper, resonant bass) and
 conga (brighter, more percussive attack). The workshop format produced 16 drums across 8 builders
 over three Saturdays in January–February 2015 at a Twin Cities makerspace.
 
@@ -19,10 +19,10 @@ over three Saturdays in January–February 2015 at a Twin Cities makerspace.
 | Shell OD at head | 279 mm (11 in) | 292 mm (11.5 in) | `CAD/drum-body/Ashiko-REV012316.SLDPRT` |
 | Shell height | 610 mm (24 in) | 610 mm | Workshop drawing set |
 | Tall variant height | 622 mm | — | `validation.csv` rows ASH-011/012 |
-| Stave face bevel | 10° per face (20° included) | 10° per face | Derived from n=18 staves |
+| Stave face bevel | Taper dependent | Taper dependent | 20° rim sector for 18 staves |
 | Stave width (nominal, flat approx.) | ~48.7 mm | ~51.0 mm | Computed: π·D / n |
 | Head bearing edge OD | flush with shell OD | flush | Lathe-turn to final |
-| Head diameter (soaked, mounted) | 254 mm (10 in) | 267 mm (10.5 in) | BOM V2 |
+| Nominal playing diameter (not skin cut size) | 254 mm (10 in) | 267 mm (10.5 in) | BOM V2 |
 | Rope | 3/16" double-braided polyester | same | BOM V2 |
 | Finish | oil + lacquer | same | Workshop process |
 
@@ -30,7 +30,7 @@ over three Saturdays in January–February 2015 at a Twin Cities makerspace.
 
 The shell is a truncated cone approximated with flat staves. Each stave has:
 - **Miter angle** (cut angle in the fence direction): derived from the taper half-angle
-- **Bevel angle** (tilt of the blade): derived from the stave count (n=18 → 10°)
+- **Bevel angle** (tilt of the blade): asin(sin(180° / stave count) × cos(wall lean from vertical))
 
 See `skills/stave-construction-compound-miter.md` for the general derivation.
 The specific cut parameters used in the workshop are encoded in the SolidWorks part

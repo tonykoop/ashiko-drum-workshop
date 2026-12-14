@@ -35,7 +35,7 @@ Multiple finished drums from the workshop together — showing wood variety (che
 Currently no clean multi-drum family photo exists; the glue-up photos show multiple shells.
 
 ### P6 — Head mounting sequence (priority: LOW)
-Wet goatskin over hoop, rope lacing start, first tension pass, final tuned head.
+Wrapped flesh ring, looped crown and lower anchor, folded skin, verticals, Mali weave and finished drum.
 Adds build documentation for the heading stages currently undocumented photographically.
 
 ## Notes
